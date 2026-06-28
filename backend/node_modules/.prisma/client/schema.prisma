@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AttendanceMethod {
+  AUTO
+  MANUAL
+  LEAVE
+}
+
+model Student {
+  id           Int    @id @default(autoincrement())
+  rollNumber   String @unique
+  name         String
+  email        String @unique
+  passwordHash String
+  department   String
+  year         Int
+
+  enrollments        Enrollment[]
+  attendances        Attendance[]
+  deviceRegistration DeviceRegistration?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Professor {
+  id           Int    @id @default(autoincrement())
+  name         String
+  email        String @unique
+  passwordHash String
+  department   String
+
+  classes Class[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Course {
+  id         Int    @id @default(autoincrement())
+  courseCode String @unique
+  courseName String
+  credits    Int
+  department String
+
+  classes Class[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum AcademicTerm {
+  MONSOON
+  WINTER
+  SUMMER
+}
+
+model Class {
+  id Int @id @default(autoincrement())
+
+  courseId    Int
+  professorId Int
+
+  academicYear Int
+  term         AcademicTerm
+  section      String?
+
+  course    Course    @relation(fields: [courseId], references: [id])
+  professor Professor @relation(fields: [professorId], references: [id])
+
+  enrollments Enrollment[]
+  sessions    Session[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([courseId, academicYear, term, section])
+}
+
+model Enrollment {
+  id Int @id @default(autoincrement())
+
+  studentId Int
+  classId   Int
+
+  student Student @relation(fields: [studentId], references: [id])
+  class   Class   @relation(fields: [classId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([studentId, classId])
+}
+
+model Session {
+  id Int @id @default(autoincrement())
+
+  classId Int
+
+  lectureNumber Int
+  lectureDate   DateTime
+  topic         String?
+
+  class Class @relation(fields: [classId], references: [id])
+
+  attendances Attendance[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Attendance {
+  id Int @id @default(autoincrement())
+
+  studentId Int
+  sessionId Int
+
+  markedAt DateTime @default(now())
+
+  method AttendanceMethod
+
+  student Student @relation(fields: [studentId], references: [id])
+  session Session @relation(fields: [sessionId], references: [id])
+
+  @@unique([studentId, sessionId])
+}
+
+model DeviceRegistration {
+  id Int @id @default(autoincrement())
+
+  studentId  Int    @unique
+  deviceUUID String @unique
+
+  student Student @relation(fields: [studentId], references: [id])
+
+  registeredAt DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
