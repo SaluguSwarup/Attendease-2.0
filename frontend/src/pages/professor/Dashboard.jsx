@@ -40,7 +40,7 @@ function Dashboard() {
 
                 {/* Professor Information */}
 
-                <div className="lg:col-span-2 p-10">
+                <div className="p-10 lg:col-span-2">
 
                     <h2 className="mb-8 text-2xl font-semibold text-slate-800">
                         Professor Information
@@ -51,37 +51,31 @@ function Dashboard() {
                         <span className="font-medium text-slate-500">
                             ID
                         </span>
-
                         <span>{user?.id}</span>
 
                         <span className="font-medium text-slate-500">
                             Name
                         </span>
-
                         <span>{user?.name}</span>
 
                         <span className="font-medium text-slate-500">
                             Email
                         </span>
-
                         <span>{user?.email}</span>
 
                         <span className="font-medium text-slate-500">
                             Department
                         </span>
-
                         <span>{user?.department}</span>
 
                         <span className="font-medium text-slate-500">
                             Created At
                         </span>
-
                         <span>{user?.createdAt}</span>
 
                         <span className="font-medium text-slate-500">
                             Updated At
                         </span>
-
                         <span>{user?.updatedAt}</span>
 
                     </div>

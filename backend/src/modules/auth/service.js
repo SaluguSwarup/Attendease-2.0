@@ -35,11 +35,14 @@ export async function login(email, password) {
 
     return {
         token,
-        user: {
-            id: user.id,
-            name: user.name,
-            email: user.email,
-            role: user.role,
-        },
+        user:{
+            id:user.id,
+            name:user.name,
+            email:user.email,
+            department:user.department,
+            createdAt:user.createdAt,
+            updatedAt:user.updatedAt,
+            role:user.role
+        }
     };
 }
