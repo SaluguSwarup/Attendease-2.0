@@ -12,3 +12,13 @@ export async function getClassesService(year){
     return response.data;
 
 }
+
+import { getClass } from "../api/professor.api";
+
+export async function getClassService(id){
+
+    const response=await getClass(id);
+
+    return response.data;
+
+}

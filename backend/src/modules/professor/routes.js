@@ -1,9 +1,9 @@
 import { Router } from "express";
 import { authenticate } from "../../middleware/auth.middleware.js";
-import { getClasses } from "./controller.js";
-
 import {
-    getProfessorDashboardController
+    getProfessorDashboardController,
+    getClasses,
+    getClass
 } from "./controller.js";
 const router=Router();
 router.get(
@@ -16,6 +16,12 @@ router.get(
     authenticate,
     getClasses
 );
+router.get(
+    "/classes/:id",
+    authenticate,
+    getClass
+);
+
 
 export default router;
 

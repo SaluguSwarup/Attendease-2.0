@@ -13,3 +13,13 @@ export async function getClasses(year){
     });
     return response.data;
 }
+
+export async function getClass(id){
+
+    const response=await api.get(
+        `/professor/classes/${id}`
+    );
+
+    return response.data;
+
+}

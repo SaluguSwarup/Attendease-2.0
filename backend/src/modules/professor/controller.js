@@ -40,3 +40,32 @@ export async function getClasses(req,res,next){
     }
 
 }
+
+
+import { classDetails } from "./service.js";
+
+export async function getClass(req,res,next){
+
+    try{
+
+        const data=await classDetails(
+            req.params.id,
+            req.user.id
+        );
+
+        res.status(200).json({
+
+            success:true,
+
+            data
+
+        });
+
+    }
+    catch(err){
+
+        next(err);
+
+    }
+
+}

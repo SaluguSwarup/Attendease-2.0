@@ -1,27 +1,43 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { useEffect,useState } from "react";
+import { useNavigate,useParams } from "react-router-dom";
 
-const classData = {
-    id: 1,
-    courseId: 101,
-    courseName: "Operating Systems",
-    courseCode: "CS301",
-    professorId: 2,
-    professorName: "Dr. Rajesh Sharma",
-    academicYear: 2025,
-    term: "MONSOON",
-    section: "A",
-    credits: 4,
-    department: "Computer Science",
-    createdAt: "10 Jun 2025",
-    updatedAt: "28 Jun 2025",
-};
+import { getClassService } from "../../services/professor.service";
 
-function ClassDetails() {
+function ClassDetails(){
 
-    const { id } = useParams();
-    const navigate = useNavigate();
+    const {id}=useParams();
 
-    return (
+    const navigate=useNavigate();
+
+    const [cls,setClass]=useState(null);
+
+    useEffect(()=>{
+
+        async function load(){
+
+            try{
+
+                const data=await getClassService(id);
+
+                setClass(data);
+
+            }
+            catch(err){
+
+                console.error(err);
+
+            }
+
+        }
+
+        load();
+
+    },[id]);
+
+    if(!cls)
+        return <h2>Loading...</h2>;
+
+    return(
 
         <div className="space-y-8">
 
@@ -29,91 +45,99 @@ function ClassDetails() {
 
                 <div>
 
-                    <h1 className="text-4xl font-bold text-slate-900">
-                        {classData.courseName}
+                    <h1 className="text-4xl font-bold">
+
+                        {cls.course.courseName}
+
                     </h1>
 
-                    <p className="mt-2 text-slate-500">
-                        Class ID : {id}
+                    <p className="text-slate-500">
+
+                        Class ID : {cls.id}
+
                     </p>
 
                 </div>
 
                 <button
-                    onClick={() => navigate("/professor/classes")}
-                    className="rounded-lg border border-slate-300 px-5 py-3 hover:bg-slate-100"
+                    onClick={()=>navigate("/professor/classes")}
+                    className="rounded border px-5 py-3"
                 >
+
                     ← Back to Classes
+
                 </button>
 
             </div>
 
-            <div className="rounded-xl bg-white p-8 shadow">
+            <div className="rounded-xl bg-white p-10 shadow">
 
                 <h2 className="mb-8 text-2xl font-semibold">
+
                     Class Information
+
                 </h2>
 
-                <div className="grid grid-cols-2 gap-y-6 lg:grid-cols-3">
+                <div className="grid grid-cols-3 gap-y-8">
 
                     <div>
-                        <p className="text-sm text-slate-500">Course ID</p>
-                        <p>{classData.courseId}</p>
+                        <p className="text-slate-500">Course ID</p>
+                        <p>{cls.course.id}</p>
                     </div>
 
                     <div>
-                        <p className="text-sm text-slate-500">Course Name</p>
-                        <p>{classData.courseName}</p>
+                        <p className="text-slate-500">Course Name</p>
+                        <p>{cls.course.courseName}</p>
                     </div>
 
                     <div>
-                        <p className="text-sm text-slate-500">Course Code</p>
-                        <p>{classData.courseCode}</p>
+                        <p className="text-slate-500">Course Code</p>
+                        <p>{cls.course.courseCode}</p>
                     </div>
 
                     <div>
-                        <p className="text-sm text-slate-500">Professor</p>
-                        <p>{classData.professorName}</p>
+                        <p className="text-slate-500">Professor</p>
+                        <p>{cls.professor.name}</p>
                     </div>
 
                     <div>
-                        <p className="text-sm text-slate-500">Professor ID</p>
-                        <p>{classData.professorId}</p>
+                        <p className="text-slate-500">Professor ID</p>
+                        <p>{cls.professor.id}</p>
                     </div>
 
                     <div>
-                        <p className="text-sm text-slate-500">Academic Year</p>
-                        <p>{classData.academicYear}</p>
+                        <p className="text-slate-500">Academic Year</p>
+                        <p>{cls.academicYear}</p>
                     </div>
 
                     <div>
-                        <p className="text-sm text-slate-500">Term</p>
-                        <p>{classData.term}</p>
+                        <p className="text-slate-500">Term</p>
+                        <p>{cls.term}</p>
                     </div>
 
                     <div>
-                        <p className="text-sm text-slate-500">Section</p>
-                        <p>{classData.section}</p>
+                        <p className="text-slate-500">Section</p>
+                        <p>{cls.section}</p>
                     </div>
 
                     <div>
-                        <p className="text-sm text-slate-500">Credits</p>
-                        <p>{classData.credits}</p>
+                        <p className="text-slate-500">Credits</p>
+                        <p>{cls.course.credits}</p>
                     </div>
 
                     <div>
-                        <p className="text-sm text-slate-500">Department</p>
-                        <p>{classData.department}</p>
+                        <p className="text-slate-500">Department</p>
+                        <p>{cls.course.department}</p>
                     </div>
 
                     <div>
-                        <p className="text-sm text-slate-500">Created At</p>
-                        <p>{classData.createdAt}</p>
+                        <p className="text-slate-500">Created At</p>
+                        <p>{new Date(cls.createdAt).toLocaleDateString()}</p>
                     </div>
 
                     <div>
-                        <p className="text-sm text-slate-500">Updated At</p>
-                        <p>{classData.updatedAt}</p>
+                        <p className="text-slate-500">Updated At</p>
+                        <p>{new Date(cls.updatedAt).toLocaleDateString()}</p>
                     </div>
 
                 </div>
@@ -122,24 +146,24 @@ function ClassDetails() {
 
             <div className="flex gap-4">
 
-                <button
-                    className="rounded-lg bg-slate-900 px-6 py-3 text-white hover:bg-slate-800"
-                >
+                <button className="rounded bg-slate-900 px-6 py-3 text-white">
+
                     Create Session
+
                 </button>
 
+                <button className="rounded border px-6 py-3">
 
-                <button
-                    onClick={() => navigate(`/professor/classes/${id}/sessions`)}
-                >
                     View Sessions
+
                 </button>
 
-                <button
-                    onClick={() => navigate(`/professor/classes/${id}/attendance`)}
-                >
+                <button className="rounded border px-6 py-3">
+
                     Attendance
+
                 </button>
+
             </div>
 
         </div>

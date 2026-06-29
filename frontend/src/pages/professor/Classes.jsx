@@ -1,27 +1,26 @@
-import { useEffect,useState } from "react";
-
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { getClassesService } from "../../services/professor.service";
+function Classes() {
+    const navigate = useNavigate();
+    const currentYear = new Date().getFullYear();
 
-function Classes(){
+    const [year, setYear] = useState(currentYear);
 
-    const currentYear=new Date().getFullYear();
+    const [classes, setClasses] = useState([]);
 
-    const [year,setYear]=useState(currentYear);
+    useEffect(() => {
 
-    const [classes,setClasses]=useState([]);
+        async function load() {
 
-    useEffect(()=>{
+            try {
 
-        async function load(){
-
-            try{
-
-                const data=await getClassesService(year);
+                const data = await getClassesService(year);
 
                 setClasses(data);
 
             }
-            catch(err){
+            catch (err) {
 
                 console.error(err);
 
@@ -31,9 +30,9 @@ function Classes(){
 
         load();
 
-    },[year]);
+    }, [year]);
 
-    return(
+    return (
 
         <div className="space-y-6">
 
@@ -57,7 +56,7 @@ function Classes(){
 
                 <select
                     value={year}
-                    onChange={(e)=>setYear(e.target.value)}
+                    onChange={(e) => setYear(e.target.value)}
                     className="rounded border p-2"
                 >
 
@@ -72,7 +71,7 @@ function Classes(){
 
             <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
 
-                {classes.map(cls=>(
+                {classes.map(cls => (
 
                     <div
                         key={cls.id}
@@ -117,12 +116,12 @@ function Classes(){
 
                         <button
                             className="mt-4 rounded bg-slate-800 px-4 py-2 text-white"
+                            onClick={() =>
+                                navigate(`/professor/classes/${cls.id}`)
+                            }
                         >
-
                             View Details
-
                         </button>
-
                     </div>
 
                 ))}
