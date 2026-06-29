@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { loginController,meController } from "./controller.js";
+import { loginController,logoutController,meController } from "./controller.js";
 import { authenticate } from "../../middleware/auth.middleware.js";
 import { validate } from "../../middleware/validate.middleware.js";
 import { loginSchema } from "./validator.js";
@@ -8,6 +8,11 @@ router.post(
     "/login",
     validate(loginSchema),
     loginController
+);
+router.post(
+    "/logout",
+    authenticate,
+    logoutController
 );
 router.get(
     "/me",
