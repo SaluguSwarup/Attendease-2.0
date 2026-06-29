@@ -1,28 +1,28 @@
-import { useEffect,useState } from "react";
-import { useNavigate,useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { getClassService } from "../../services/professor.service";
 
-function ClassDetails(){
+function ClassDetails() {
 
-    const {id}=useParams();
+    const { id } = useParams();
 
-    const navigate=useNavigate();
+    const navigate = useNavigate();
 
-    const [cls,setClass]=useState(null);
+    const [cls, setClass] = useState(null);
 
-    useEffect(()=>{
+    useEffect(() => {
 
-        async function load(){
+        async function load() {
 
-            try{
+            try {
 
-                const data=await getClassService(id);
+                const data = await getClassService(id);
 
                 setClass(data);
 
             }
-            catch(err){
+            catch (err) {
 
                 console.error(err);
 
@@ -32,12 +32,12 @@ function ClassDetails(){
 
         load();
 
-    },[id]);
+    }, [id]);
 
-    if(!cls)
+    if (!cls)
         return <h2>Loading...</h2>;
 
-    return(
+    return (
 
         <div className="space-y-8">
 
@@ -60,7 +60,7 @@ function ClassDetails(){
                 </div>
 
                 <button
-                    onClick={()=>navigate("/professor/classes")}
+                    onClick={() => navigate("/professor/classes")}
                     className="rounded border px-5 py-3"
                 >
 
@@ -152,12 +152,16 @@ function ClassDetails(){
 
                 </button>
 
-                <button className="rounded border px-6 py-3">
+                <button
+                    className="rounded border px-6 py-3"
+                    onClick={() =>
+                        navigate(`/professor/classes/${id}/sessions`)
+                    }
+                >
 
                     View Sessions
 
                 </button>
-
                 <button className="rounded border px-6 py-3">
 
                     Attendance

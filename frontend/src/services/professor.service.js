@@ -22,3 +22,27 @@ export async function getClassService(id){
     return response.data;
 
 }
+
+import { getSessions } from "../api/professor.api";
+
+export async function getSessionsService(classId){
+
+    const response=await getSessions(classId);
+
+    return response.data;
+
+}
+
+import { getAttendance } from "../api/professor.api";
+
+export async function getAttendanceService(classId,sessionId){
+
+    const response=await getAttendance(
+        classId,
+        sessionId
+    );
+
+    return response.data;
+
+}
+

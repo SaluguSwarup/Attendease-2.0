@@ -69,7 +69,7 @@ function AppRoutes() {
 
                     <Route
                         path="classes/:id/sessions/:sessionId"
-                        element={<SessionDetails />}
+                        element={<Attendance />}
                     />
 
                     <Route
@@ -100,5 +100,7 @@ function AppRoutes() {
     );
 
 }
+
+
 
 export default AppRoutes;

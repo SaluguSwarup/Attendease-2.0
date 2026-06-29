@@ -3,7 +3,9 @@ import { authenticate } from "../../middleware/auth.middleware.js";
 import {
     getProfessorDashboardController,
     getClasses,
-    getClass
+    getClass,
+    getSessions,
+    getAttendance
 } from "./controller.js";
 const router=Router();
 router.get(
@@ -20,6 +22,18 @@ router.get(
     "/classes/:id",
     authenticate,
     getClass
+);
+
+router.get(
+    "/classes/:id/sessions",
+    authenticate,
+    getSessions
+);
+
+router.get(
+    "/classes/:classId/sessions/:sessionId",
+    authenticate,
+    getAttendance
 );
 
 

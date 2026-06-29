@@ -23,3 +23,23 @@ export async function getClass(id){
     return response.data;
 
 }
+
+export async function getSessions(classId){
+
+    const response=await api.get(
+        `/professor/classes/${classId}/sessions`
+    );
+
+    return response.data;
+
+}
+
+export async function getAttendance(classId,sessionId){
+
+    console.log("getAttendance called", classId, sessionId);
+    const response=await api.get(
+        `/professor/classes/${classId}/sessions/${sessionId}`
+    );
+    return response.data;
+
+}

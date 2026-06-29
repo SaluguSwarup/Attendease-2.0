@@ -1,191 +1,77 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
-const students = [
-    {
-        rollNumber: "23042001",
-        name: "Rahul Kumar",
-        attendance: ["✔", "✔", "✖", "✔", "✔", "✔", "✔", "✔"],
-        percentage: "87.5%",
-    },
-    {
-        rollNumber: "23042002",
-        name: "Amit Singh",
-        attendance: ["✔", "✔", "✔", "✔", "✖", "✔", "✔", "✔"],
-        percentage: "87.5%",
-    },
-    {
-        rollNumber: "23042003",
-        name: "Riya Sharma",
-        attendance: ["✔", "✔", "✔", "✔", "✔", "✔", "✔", "✔"],
-        percentage: "100%",
-    },
-    {
-        rollNumber: "23042004",
-        name: "Vivek Patel",
-        attendance: ["✔", "✖", "✖", "✔", "✔", "✔", "✖", "✔"],
-        percentage: "62.5%",
-    },
-];
+import { getAttendanceService } from "../../services/professor.service";
 
 function Attendance() {
 
-    const { id } = useParams();
-    const navigate = useNavigate();
+    const { id, sessionId } = useParams();
+
+    const [attendance, setAttendance] = useState(null);
+
+    useEffect(() => {
+
+        async function load() {
+
+            const data = await getAttendanceService(id, sessionId);
+
+            setAttendance(data);
+
+        }
+
+        load();
+
+    }, [id, sessionId]);
+
+    if (!attendance)
+        return <h1>Loading...</h1>;
 
     return (
 
-        <div className="space-y-8">
+        <div>
 
-            <div className="flex items-start justify-between">
+            <h1>{attendance.topic}</h1>
 
-                <div>
+            <h2>Lecture {attendance.lectureNumber}</h2>
 
-                    <h1 className="text-4xl font-bold text-slate-900">
-                        Attendance
-                    </h1>
+            <table>
 
-                    <p className="mt-2 text-slate-600">
-                        Operating Systems
-                    </p>
+                <thead>
 
-                    <p className="text-slate-500">
-                        CS301 • Section A
-                    </p>
+                    <tr>
 
-                    <div className="mt-5 space-y-1 text-slate-700">
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Year</th>
+                        <th>Marked At</th>
 
-                        <p>
-                            Academic Year : <strong>2025</strong>
-                        </p>
+                    </tr>
 
-                        <p>
-                            Term : <strong>MONSOON</strong>
-                        </p>
+                </thead>
 
-                        <p>
-                            Started On : <strong>10 June 2025</strong>
-                        </p>
+                <tbody>
 
-                    </div>
+                    {attendance.attendances.map(record => (
 
-                </div>
+                        <tr key={record.student.id}>
 
-                <button
-                    onClick={() => navigate(`/professor/classes/${id}`)}
-                    className="rounded-lg border border-slate-300 px-5 py-3 hover:bg-slate-100"
-                >
-                    ← Back
-                </button>
+                            <td>{record.student.rollNumber}</td>
 
-            </div>
+                            <td>{record.student.name}</td>
 
-            <div className="overflow-x-auto rounded-xl bg-white shadow">
+                            <td>{record.student.year}</td>
 
-                <table className="min-w-full">
-
-                    <thead className="bg-slate-100">
-
-                        <tr>
-
-                            <th className="px-4 py-4 text-left">
-                                Roll No
-                            </th>
-
-                            <th className="px-4 py-4 text-left">
-                                Name
-                            </th>
-
-                            <th className="px-4 py-4">
-                                L1
-                            </th>
-
-                            <th className="px-4 py-4">
-                                L2
-                            </th>
-
-                            <th className="px-4 py-4">
-                                L3
-                            </th>
-
-                            <th className="px-4 py-4">
-                                L4
-                            </th>
-
-                            <th className="px-4 py-4">
-                                L5
-                            </th>
-
-                            <th className="px-4 py-4">
-                                L6
-                            </th>
-
-                            <th className="px-4 py-4">
-                                L7
-                            </th>
-
-                            <th className="px-4 py-4">
-                                L8
-                            </th>
-
-                            <th className="px-4 py-4">
-                                Attendance
-                            </th>
+                            <td>
+                                {new Date(record.markedAt).toLocaleString()}
+                            </td>
 
                         </tr>
 
-                    </thead>
+                    ))}
 
-                    <tbody>
+                </tbody>
 
-                        {students.map((student) => (
-
-                            <tr
-                                key={student.rollNumber}
-                                className="border-t text-center"
-                            >
-
-                                <td className="px-4 py-4 text-left">
-                                    {student.rollNumber}
-                                </td>
-
-                                <td className="px-4 py-4 text-left">
-                                    {student.name}
-                                </td>
-
-                                {student.attendance.map((status, index) => (
-
-                                    <td
-                                        key={index}
-                                        className="px-4 py-4 font-semibold"
-                                    >
-                                        {status}
-                                    </td>
-
-                                ))}
-
-                                <td className="px-4 py-4 font-semibold">
-                                    {student.percentage}
-                                </td>
-
-                            </tr>
-
-                        ))}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <div className="flex justify-end">
-
-                <button
-                    className="rounded-lg bg-slate-900 px-6 py-3 text-white hover:bg-slate-800"
-                >
-                    Export CSV
-                </button>
-
-            </div>
+            </table>
 
         </div>
 

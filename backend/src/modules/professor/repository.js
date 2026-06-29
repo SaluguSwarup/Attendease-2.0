@@ -114,3 +114,133 @@ export async function getClass(classId,professorId){
     });
 
 }
+
+
+export async function getSessions(classId,professorId){
+
+    return await prisma.session.findMany({
+
+        where:{
+
+            classId:Number(classId),
+
+            class:{
+                professorId
+            }
+
+        },
+
+        select:{
+
+            id:true,
+        
+            lectureNumber:true,
+        
+            lectureDate:true,
+        
+            topic:true,
+        
+            class:{
+                select:{
+                    id:true,
+                    section:true,
+                    course:{
+                        select:{
+                            courseCode:true,
+                            courseName:true
+                        }
+                    }
+                }
+            }
+        
+        },
+
+        orderBy:{
+            lectureNumber:"desc"
+        }
+
+    });
+
+}
+
+
+export async function getAttendance(sessionId,professorId){
+
+    return await prisma.session.findFirst({
+
+        where:{
+
+            id:Number(sessionId),
+
+            class:{
+                professorId
+            }
+
+        },
+
+        select:{
+
+            id:true,
+
+            lectureNumber:true,
+
+            lectureDate:true,
+
+            topic:true,
+
+            class:{
+                select:{
+
+                    id:true,
+
+                    section:true,
+
+                    course:{
+                        select:{
+                            courseCode:true,
+                            courseName:true
+                        }
+                    }
+
+                }
+            },
+
+            attendances:{
+
+                select:{
+
+                    markedAt:true,
+
+                    method:true,
+
+                    student:{
+                        select:{
+
+                            id:true,
+
+                            rollNumber:true,
+
+                            name:true,
+
+                            department:true,
+
+                            year:true
+
+                        }
+                    }
+
+                },
+
+                orderBy:{
+                    student:{
+                        rollNumber:"asc"
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+}

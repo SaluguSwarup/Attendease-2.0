@@ -69,3 +69,60 @@ export async function getClass(req,res,next){
     }
 
 }
+
+
+import { sessions } from "./service.js";
+
+export async function getSessions(req,res,next){
+
+    try{
+
+        const data=await sessions(
+            req.params.id,
+            req.user.id
+        );
+
+        res.status(200).json({
+
+            success:true,
+
+            data
+
+        });
+
+    }
+    catch(err){
+
+        next(err);
+
+    }
+
+}
+
+import { attendance } from "./service.js";
+
+export async function getAttendance(req,res,next){
+
+    try{
+
+        const data=await attendance(
+            req.params.sessionId,
+            req.user.id
+        );
+
+        res.status(200).json({
+
+            success:true,
+
+            data
+
+        });
+
+    }
+    catch(err){
+
+        next(err);
+
+    }
+
+}

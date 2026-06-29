@@ -19,3 +19,19 @@ export async function classDetails(classId,professorId){
     return await getClass(classId,professorId);
 
 }
+
+import { getSessions } from "./repository.js";
+
+export async function sessions(classId,professorId){
+
+    return await getSessions(classId,professorId);
+
+}
+
+import { getAttendance } from "./repository.js";
+
+export async function attendance(sessionId,professorId){
+
+    return await getAttendance(sessionId,professorId);
+
+}

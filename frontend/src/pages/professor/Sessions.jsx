@@ -1,36 +1,44 @@
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-const sessions = [
-    {
-        id: 15,
-        lectureNumber: 15,
-        topic: "Deadlocks",
-        lectureDate: "28 June 2026 (Thursday)",
-    },
-    {
-        id: 14,
-        lectureNumber: 14,
-        topic: "Process Synchronization",
-        lectureDate: "25 June 2026 (Monday)",
-    },
-    {
-        id: 13,
-        lectureNumber: 13,
-        topic: "CPU Scheduling",
-        lectureDate: "22 June 2026 (Friday)",
-    },
-    {
-        id: 12,
-        lectureNumber: 12,
-        topic: "Process Management",
-        lectureDate: "20 June 2026 (Wednesday)",
-    },
-];
+import { getSessionsService } from "../../services/professor.service";
 
 function Sessions() {
 
     const { id } = useParams();
+
     const navigate = useNavigate();
+
+    const [sessions, setSessions] = useState([]);
+    console.log(sessions);
+
+    useEffect(() => {
+
+        async function load() {
+
+            try {
+
+                const data = await getSessionsService(id);
+
+                setSessions(data);
+
+            }
+            catch (err) {
+
+                console.error(err);
+
+            }
+
+        }
+
+        load();
+
+    }, [id]);
+
+    if (!sessions.length)
+        return <h2>No Sessions Found</h2>;
+
+    const cls = sessions[0].class;
 
     return (
 
@@ -40,87 +48,89 @@ function Sessions() {
 
                 <div>
 
-                    <h1 className="text-4xl font-bold text-slate-900">
+                    <h1 className="text-4xl font-bold">
+
                         Sessions
+
                     </h1>
 
-                    <p className="mt-2 text-slate-500">
-                        Operating Systems
+                    <p className="text-slate-500">
+
+                        {cls.course.courseName}
+
                     </p>
 
                     <p className="text-slate-500">
-                        CS301 • Section A
+
+                        {cls.course.courseCode} • Section {cls.section}
+
                     </p>
 
                 </div>
 
                 <button
-                    onClick={() => navigate(`/professor/classes/${id}`)}
-                    className="rounded-lg border border-slate-300 px-5 py-3 hover:bg-slate-100"
+                    className="rounded border px-5 py-3"
+                    onClick={() =>
+                        navigate(`/professor/classes/${id}`)
+                    }
                 >
+
                     ← Back
+
                 </button>
 
             </div>
 
-            <div className="space-y-6">
+            {sessions.map(session => (
 
-                {sessions.map((session) => (
+                <div
+                    key={session.id}
+                    className="flex items-center justify-between rounded-xl bg-white p-8 shadow"
+                >
 
-                    <div
-                        key={session.id}
-                        className="rounded-xl bg-white p-8 shadow"
-                    >
+                    <div>
 
-                        <div className="mb-6 flex items-start justify-between">
+                        <h2 className="text-2xl font-semibold">
 
-                            <div>
+                            {session.topic}
 
-                                <h2 className="text-2xl font-bold text-slate-900">
-                                    {session.topic}
-                                </h2>
+                        </h2>
 
-                                <p className="mt-2 text-slate-500">
-                                    Lecture Number : {session.lectureNumber}
-                                </p>
+                        <p className="text-slate-500">
 
-                            </div>
+                            Lecture Number : {session.lectureNumber}
 
-                            <div className="text-right">
-
-                                <p className="font-medium text-slate-700">
-                                    {session.lectureDate}
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                        <div className="flex justify-end">
-
-                            <button
-                                onClick={() =>
-                                    navigate(
-                                        `/professor/classes/${id}/sessions/${session.id}`
-                                    )
-                                }
-                                className="rounded-lg bg-slate-900 px-6 py-3 text-white hover:bg-slate-800"
-                            >
-                                View Attendees →
-                            </button>
-
-                        </div>
+                        </p>
 
                     </div>
 
-                ))}
+                    <div className="text-right">
 
-            </div>
+                        <p className="mb-6">
+
+                            {new Date(session.lectureDate).toLocaleDateString()}
+                        </p>
+
+                        <button
+                            className="rounded bg-slate-900 px-5 py-3 text-white"
+                            onClick={() =>
+                                navigate(
+                                    `/professor/classes/${id}/sessions/${session.id}`
+                                )
+                            }
+                        >
+
+                            View Attendees →
+
+                        </button>
+                    </div>
+
+                </div>
+
+            ))}
 
         </div>
 
     );
-
 }
-
 export default Sessions;
