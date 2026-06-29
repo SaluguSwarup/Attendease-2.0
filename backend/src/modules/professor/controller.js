@@ -11,3 +11,32 @@ export async function getProfessorDashboardController(req,res,next){
         next(err);
     }
 }
+
+
+import { classes } from "./service.js";
+
+export async function getClasses(req,res,next){
+
+    try{
+
+        const data=await classes(
+            req.user.id,
+            req.query.year
+        );
+
+        res.status(200).json({
+
+            success:true,
+
+            data
+
+        });
+
+    }
+    catch(err){
+
+        next(err);
+
+    }
+
+}

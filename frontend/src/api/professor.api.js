@@ -3,3 +3,13 @@ export async function getProfessorDashboard(){
     const response=await api.get("/professor/dashboard");
     return response.data;
 }
+
+export async function getClasses(year){
+    const response=await api.get("/professor/classes",{
+        params:{
+            year
+        }
+
+    });
+    return response.data;
+}

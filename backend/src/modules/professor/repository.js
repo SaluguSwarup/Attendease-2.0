@@ -1,4 +1,4 @@
-import prisma from "../../config/prisma.js";
+import { prisma } from "../../config/prisma.js";
 
 export async function getProfessorDashboardRepository(professorId){
 
@@ -14,6 +14,56 @@ export async function getProfessorDashboardRepository(professorId){
             createdAt:true,
             updatedAt:true
         }
+    });
+
+}
+
+export async function getClasses(professorId,academicYear){
+
+    return await prisma.class.findMany({
+
+        where:{
+            professorId,
+            ...(academicYear && {academicYear:Number(academicYear)})
+        },
+
+        select:{
+
+            id:true,
+
+            academicYear:true,
+
+            term:true,
+
+            section:true,
+
+            createdAt:true,
+
+            updatedAt:true,
+
+            course:{
+                select:{
+                    courseCode:true,
+                    courseName:true,
+                    credits:true,
+                    department:true
+                }
+            },
+
+            professor:{
+                select:{
+                    name:true
+                }
+            }
+
+        },
+
+        orderBy:[
+            {academicYear:"desc"},
+            {term:"asc"},
+            {course:{courseCode:"asc"}}
+        ]
+
     });
 
 }

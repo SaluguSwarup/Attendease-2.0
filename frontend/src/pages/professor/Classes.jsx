@@ -1,192 +1,127 @@
-import { useNavigate } from "react-router-dom";
+import { useEffect,useState } from "react";
 
-const classes = [
-    {
-        id: 1,
-        courseId: 101,
-        courseName: "Operating Systems",
-        courseCode: "CS301",
-        professorId: 2,
-        professorName: "Dr. Rajesh Sharma",
-        academicYear: 2025,
-        term: "MONSOON",
-        section: "A",
-        credits: 4,
-        department: "Computer Science",
-        createdAt: "10 Jun 2025",
-        updatedAt: "28 Jun 2025",
-    },
-    {
-        id: 2,
-        courseId: 102,
-        courseName: "Database Systems",
-        courseCode: "CS302",
-        professorId: 2,
-        professorName: "Dr. Rajesh Sharma",
-        academicYear: 2025,
-        term: "MONSOON",
-        section: "B",
-        credits: 3,
-        department: "Computer Science",
-        createdAt: "12 Jun 2025",
-        updatedAt: "28 Jun 2025",
-    },
-];
+import { getClassesService } from "../../services/professor.service";
 
-function Classes() {
+function Classes(){
 
-    const navigate = useNavigate();
+    const currentYear=new Date().getFullYear();
 
-    return (
+    const [year,setYear]=useState(currentYear);
 
-        <div className="space-y-8">
+    const [classes,setClasses]=useState([]);
+
+    useEffect(()=>{
+
+        async function load(){
+
+            try{
+
+                const data=await getClassesService(year);
+
+                setClasses(data);
+
+            }
+            catch(err){
+
+                console.error(err);
+
+            }
+
+        }
+
+        load();
+
+    },[year]);
+
+    return(
+
+        <div className="space-y-6">
 
             <div className="flex items-center justify-between">
 
-                <div>
+                <h1 className="text-3xl font-bold">
 
-                    <h1 className="text-4xl font-bold text-slate-900">
-                        Classes
-                    </h1>
+                    Classes
 
-                    <p className="mt-2 text-slate-500">
-                        Browse all classes taught by you.
-                    </p>
-
-                </div>
+                </h1>
 
                 <button
-                    onClick={() => navigate("/professor/classes/create")}
-                    className="rounded-lg bg-slate-900 px-6 py-3 font-medium text-white hover:bg-slate-800"
+                    className="rounded bg-blue-600 px-4 py-2 text-white"
                 >
                     + Create Class
                 </button>
 
             </div>
 
-            <div className="flex items-center gap-4">
+            <div>
 
-                <label className="font-medium text-slate-700">
-                    Academic Year
-                </label>
+                <select
+                    value={year}
+                    onChange={(e)=>setYear(e.target.value)}
+                    className="rounded border p-2"
+                >
 
-                <select className="rounded-lg border border-slate-300 bg-white px-4 py-2">
-
-                    <option>2025</option>
-                    <option>2024</option>
-                    <option>2023</option>
+                    <option value={2026}>2026</option>
+                    <option value={2025}>2025</option>
+                    <option value={2024}>2024</option>
+                    <option value={2023}>2023</option>
 
                 </select>
 
             </div>
 
-            <div className="space-y-6">
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
 
-                {classes.map((cls) => (
+                {classes.map(cls=>(
 
                     <div
                         key={cls.id}
-                        className="rounded-xl bg-white p-8 shadow"
+                        className="rounded-xl bg-white p-6 shadow"
                     >
 
-                        <div className="mb-6 flex items-start justify-between">
+                        <h2 className="text-xl font-semibold">
 
-                            <div>
+                            {cls.course.courseCode}
 
-                                <h2 className="text-2xl font-bold text-slate-900">
-                                    {cls.courseName}
-                                </h2>
+                        </h2>
 
-                                <p className="text-slate-500">
-                                    {cls.courseCode}
-                                </p>
+                        <p>
 
-                            </div>
+                            {cls.course.courseName}
 
-                            <button
-                                onClick={() =>
-                                    navigate(`/professor/classes/${cls.id}`)
-                                }
-                                className="rounded-lg border border-slate-300 px-5 py-2 hover:bg-slate-100"
-                            >
-                                View Details →
-                            </button>
+                        </p>
 
-                        </div>
+                        <p>
 
-                        <div className="grid grid-cols-2 gap-y-4 lg:grid-cols-4">
+                            {cls.course.department}
 
-                            <div>
-                                <p className="text-sm text-slate-500">
-                                    Course ID
-                                </p>
-                                <p>{cls.courseId}</p>
-                            </div>
+                        </p>
 
-                            <div>
-                                <p className="text-sm text-slate-500">
-                                    Professor
-                                </p>
-                                <p>{cls.professorName}</p>
-                            </div>
+                        <p>
 
-                            <div>
-                                <p className="text-sm text-slate-500">
-                                    Professor ID
-                                </p>
-                                <p>{cls.professorId}</p>
-                            </div>
+                            {cls.academicYear}
 
-                            <div>
-                                <p className="text-sm text-slate-500">
-                                    Academic Year
-                                </p>
-                                <p>{cls.academicYear}</p>
-                            </div>
+                        </p>
 
-                            <div>
-                                <p className="text-sm text-slate-500">
-                                    Term
-                                </p>
-                                <p>{cls.term}</p>
-                            </div>
+                        <p>
 
-                            <div>
-                                <p className="text-sm text-slate-500">
-                                    Section
-                                </p>
-                                <p>{cls.section}</p>
-                            </div>
+                            {cls.term}
 
-                            <div>
-                                <p className="text-sm text-slate-500">
-                                    Credits
-                                </p>
-                                <p>{cls.credits}</p>
-                            </div>
+                        </p>
 
-                            <div>
-                                <p className="text-sm text-slate-500">
-                                    Department
-                                </p>
-                                <p>{cls.department}</p>
-                            </div>
+                        <p>
 
-                            <div>
-                                <p className="text-sm text-slate-500">
-                                    Created At
-                                </p>
-                                <p>{cls.createdAt}</p>
-                            </div>
+                            Section {cls.section}
 
-                            <div>
-                                <p className="text-sm text-slate-500">
-                                    Updated At
-                                </p>
-                                <p>{cls.updatedAt}</p>
-                            </div>
+                        </p>
 
-                        </div>
+                        <button
+                            className="mt-4 rounded bg-slate-800 px-4 py-2 text-white"
+                        >
+
+                            View Details
+
+                        </button>
 
                     </div>
 
