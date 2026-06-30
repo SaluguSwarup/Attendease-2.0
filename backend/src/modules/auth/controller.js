@@ -39,12 +39,9 @@ export function logoutController(req,res){
 
 }
 
-export function meController(req, res) {
-
-    
+export function meController(req, res) {    
     res.json({
         success: true,
         data: req.user,
     });
-
 }

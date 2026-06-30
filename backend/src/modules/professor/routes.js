@@ -31,7 +31,7 @@ router.get(
 );
 
 router.get(
-    "/classes/:classId/sessions/:sessionId",
+    "/classes/:id/sessions/:sessionId",
     authenticate,
     getAttendance
 );
